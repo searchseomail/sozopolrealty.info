@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="briefing">
+  <title>Buying Property in Bulgaria — An Objective Buyer’s Guide</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <link rel="alternate" hreflang="ru" href="https://palmcoastproperty.info" />
+<link rel="alternate" hreflang="en" href="https://sozopolrealty.info" />
+<link rel="alternate" hreflang="bg" href="https://nesebarhomes.online" />
+<link rel="alternate" hreflang="pl" href="https://warmseahomes.online" />
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Briefing style tokens */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --secondary-soft: #e9f0f2;
+      --tertiary: #785008;
+      --tag-bg: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Map & chart data tokens */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+      --map-sea: #e3ecee;
+      --map-neighbor: #ebe7dc;
+      --map-bulgaria: #ffffff;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape & effects */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* 3. Shared tokens */
+      --positive: #2b6e52;
+      --positive-soft: #e6f2ec;
+      --warning: #8f5b00;
+      --warning-soft: #fdf3dc;
+      --focus: #1f4e5f;
+
+      /* Narrative type scale */
+      --display-size: clamp(2.35rem, 1.4rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.15rem, 1.05rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1rem, 0.96rem + 0.2vw, 1.09375rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 5.5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+    header { position: static !important; }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1140px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier bars & editorial typography */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+    }
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    h1.hero-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.07;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md) 0;
+      max-width: 22ch;
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 62ch;
+    }
+    h2.section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.12;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .section-standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg) 0;
+      max-width: 65ch;
+    }
+    h3.card-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    p.prose {
+      margin: 0 0 var(--space-md) 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+    p.prose:last-child { margin-bottom: 0; }
+
+    /* Section jump nav */
+    .jump-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0 var(--space-lg);
+      border-bottom: 1px solid var(--outline-variant);
+      margin-bottom: var(--space-lg);
+    }
+    .jump-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .jump-link:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .jump-num {
+      color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* Cards & grids */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .kpi-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: 0.06em;
+    }
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 1.35rem + 1.2vw, 2.25rem);
+      line-height: 1.1;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      margin-top: var(--space-xs);
+    }
+    .kpi-label {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .kpi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    /* Warm stone aside callout */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+    .aside-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--tertiary);
+      margin-bottom: var(--space-xs);
+      display: block;
+    }
+
+    /* Narrative + Sidebar Asymmetric Split */
+    .split-narrative {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    /* Tags / Badges */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+    }
+    .tag-teal {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+    }
+    .tag-pine {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+
+    /* Buttons & Segmented Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:hover {
+      background: var(--surface-container);
+    }
+    .btn.active,
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+    }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .btn-ghost:hover {
+      color: var(--on-surface);
+      background: var(--surface-container);
+    }
+
+    /* Interactive Map + Region Detail Layout */
+    .atlas-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+    }
+    .map-frame {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    #bulgaria-map {
+      width: 100%;
+      min-height: 400px;
+      height: 420px;
+      background: var(--map-sea);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      position: relative;
+      overflow: hidden;
+    }
+    #bulgaria-map svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-md);
+      align-items: center;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      padding-top: var(--space-xs);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .region-detail-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      justify-content: space-between;
+    }
+    .region-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-top: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+      padding: var(--space-md) 0;
+    }
+    .mini-stat-label {
+      font-family: var(--font-label);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+    .mini-stat-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.1rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .region-pills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .region-chip-btn {
+      min-height: 36px;
+      padding: 0.25rem 0.65rem;
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .region-chip-btn:hover {
+      background: var(--surface-container);
+    }
+    .region-chip-btn.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+
+    /* Chart & Data Table */
+    .chart-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 340px;
+      height: 360px;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.dossier-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9375rem;
+    }
+    table.dossier-table thead th {
+      text-align: left;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding: var(--space-md) var(--space-md);
+      border-bottom: var(--section-rule);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+    table.dossier-table tbody td {
+      padding: 0.85rem var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+      vertical-align: top;
+    }
+    table.dossier-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+    table.dossier-table tbody tr:hover {
+      background: var(--background);
+    }
+    .num-col {
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      white-space: nowrap;
+    }
+
+    /* Cost Calculator */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calc-panel {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dual-control {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 120px;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      min-height: 44px;
+    }
+    input[type="number"],
+    select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 0.75rem;
+      font-family: var(--font-label);
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    select {
+      padding-right: 2rem;
+      cursor: pointer;
+    }
+    .calc-result-hero {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+    }
+    .calc-big-num {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.9rem, 1.5rem + 1.2vw, 2.5rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.1;
+    }
+    .breakdown-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .breakdown-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-md);
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--outline-variant);
+      font-size: 0.9375rem;
+    }
+    .breakdown-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .breakdown-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Area Measurement Visual Bar */
+    .area-bar-track {
+      display: flex;
+      width: 100%;
+      height: 36px;
+      border-radius: var(--rounded);
+      overflow: hidden;
+      border: 1px solid var(--outline);
+      margin: var(--space-sm) 0;
+    }
+    .area-seg-net {
+      background: var(--secondary);
+      color: var(--on-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: width var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    .area-seg-common {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      font-weight: 600;
+      transition: width var(--dur-short) var(--ease-out);
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    /* Interactive 5-Step Legal Timeline */
+    .stepper-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .step-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .step-btn:hover {
+      background: var(--surface-container);
+    }
+    .step-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .step-btn.active .step-num {
+      color: var(--primary-container);
+    }
+    .step-num {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--secondary);
+    }
+    .step-name {
+      font-family: var(--font-body);
+      font-size: 0.875rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    /* Collapsible details */
+    details.dossier-details {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    details.dossier-details summary {
+      cursor: pointer;
+      font-family: var(--font-body);
+      font-weight: 600;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 44px;
+    }
+    details.dossier-details summary::-webkit-details-marker {
+      display: none;
+    }
+    .acts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Interactive Due Diligence Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .check-item:hover {
+      background: var(--surface-container);
+    }
+    .check-item.checked {
+      background: var(--positive-soft);
+      border-color: var(--positive);
+    }
+    .check-item input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--positive);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+    .check-desc {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      display: block;
+      line-height: 1.45;
+    }
+    .checklist-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+    .progress-bar-bg {
+      height: 8px;
+      width: 100%;
+      max-width: 260px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--positive);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Container query adaptation inside cards */
+    .card-wrapper { container-type: inline-size; }
+    @container (min-width: 520px) {
+      .tip-card-inner {
+        display: grid;
+        grid-template-columns: 72px minmax(0, 1fr);
+        gap: var(--space-md);
+        align-items: start;
+      }
+    }
+    @container (max-width: 519px) {
+      .tip-card-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-xs);
+      }
+    }
+
+    /* Footer */
+    footer.dossier-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-lg);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 900px) {
+      .split-narrative,
+      .atlas-grid,
+      .calc-shell {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .stepper-row {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .dual-control {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .region-metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      #bulgaria-map {
+        min-height: 320px;
+        height: 320px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+
+    <!-- MASTHEAD & HOOK -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Buyer Dossier</span>
+          <span class="dossier-meta">Bulgaria Real Estate · Reference Guide</span>
+        </div>
+        <span class="dossier-meta">Updated Late 2026 · Non-Commercial</span>
+      </div>
+
+      <h1 class="hero-title">Buying Property in Bulgaria: An Objective Buyer’s Guide</h1>
+      <p class="standfirst">
+        After Bulgaria’s entry into Schengen and the Eurozone, speculative resort buying has cooled—shifting leverage toward well-informed buyers focused on year-round value, clean legal title, and true ownership costs.
+      </p>
+
+      <nav class="jump-nav" aria-label="Guide sections">
+        <a class="jump-link" href="#market"><span class="jump-num">01</span> 2026 Market Shift</a>
+        <a class="jump-link" href="#regions"><span class="jump-num">02</span> Regions &amp; Prices</a>
+        <a class="jump-link" href="#calculator"><span class="jump-num">03</span> Cost Estimator</a>
+        <a class="jump-link" href="#legal"><span class="jump-num">04</span> Legal Process</a>
+        <a class="jump-link" href="#residency"><span class="jump-num">05</span> Residency &amp; Finance</a>
+        <a class="jump-link" href="#tips"><span class="jump-num">06</span> Field Tips</a>
+      </nav>
+
+      <div class="card-grid">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="index-num">01 · LIQUIDITY SHIFT</span>
+            <span class="tag">2026 Resale</span>
+          </div>
+          <div class="kpi-value">−22% to −40%</div>
+          <div class="kpi-label">Drop in resale transaction volume</div>
+          <div class="kpi-note">National resale deals slowed ~22% in 2026 (and ~40% on Sunny Beach) once Eurozone anticipation ended.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="index-num">02 · EU BENCHMARK</span>
+            <span class="tag tag-teal">Relative Cost</span>
+          </div>
+          <div class="kpi-value">10–15%</div>
+          <div class="kpi-label">Lower prices than Western EU</div>
+          <div class="kpi-note">Property and daily living costs remain below Western European norms, though prime coastal cities rose steadily.</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="index-num">03 · ENTRY TAXES</span>
+            <span class="tag">Closing Fees</span>
+          </div>
+          <div class="kpi-value">4%–5%</div>
+          <div class="kpi-label">Standard transaction overhead</div>
+          <div class="kpi-note">Includes 2.5–3.5% municipal transfer tax, ~1–1.5% notary fees, and 0.1% registry fee (5–11% with legal/brokerage).</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="index-num">04 · HOLDING COST</span>
+            <span class="tag tag-pine">Annual Tax</span>
+          </div>
+          <div class="kpi-value">0.15–0.45%</div>
+          <div class="kpi-label">Of municipal cadastral value</div>
+          <div class="kpi-note">Often €30–€65/year for a modest apartment, separate from resort complex maintenance fees (€0–€15/m²/yr).</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECTION 01: MARKET CONTEXT -->
+    <section id="market">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 01</span>
+          <span class="dossier-meta">Market Dynamics · Post-Eurozone Transition</span>
+        </div>
+        <span class="dossier-meta">Reading Time · 2 Min</span>
+      </div>
+
+      <h2 class="section-title">Why Bulgaria’s Market Bifurcated in 2026</h2>
+      <p class="section-standfirst">
+        With Schengen and Eurozone milestones behind it, demand is moving out of summer-only complexes and into year-round urban neighborhoods.
+      </p>
+
+      <div class="split-narrative">
+        <div>
+          <p class="prose">
+            For over a decade, foreign demand along Bulgaria’s Black Sea coast was driven by seasonal holiday apartments—studios and one-bedroom units inside gated complexes built primarily for June–September occupancy. Anticipation of Schengen and Eurozone accession fueled a final wave of capital-preservation buying through 2025, pushing asking prices upward across both cities and resorts.
+          </p>
+          <p class="prose">
+            By late 2026, that speculative impulse had run its course. Resale activity dropped by roughly 22% nationwide and nearly 40% in purely seasonal resort hubs like Sunny Beach. Yet the market did not collapse uniformly: well-priced, livable apartments in established locations still sell within two to four months, while overpriced seasonal inventory lingers unsold.
+          </p>
+          <p class="prose">
+            Today’s active buyers—remote workers, relocating families, and retirees—are notably more selective. Rather than chasing high-turnover holiday studios, they prioritize year-round heating and insulation, proximity to hospitals and supermarkets, and ordinary residential buildings without steep annual complex fees.
+          </p>
+        </div>
+
+        <aside class="aside-box">
+          <span class="aside-label">2026 Coastal Budget Benchmarks</span>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Active buyer inquiries on the Black Sea coast cluster around three practical price ceilings:
+          </p>
+          <ul class="breakdown-list" style="margin-top: var(--space-sm);">
+            <li class="breakdown-item">
+              <span>Coastal Studios</span>
+              <span class="breakdown-val">Up to €50,000</span>
+            </li>
+            <li class="breakdown-item">
+              <span>1-Bedroom Apartments</span>
+              <span class="breakdown-val">€60,000–€70,000</span>
+            </li>
+            <li class="breakdown-item">
+              <span>2-Bedroom Apartments</span>
+              <span class="breakdown-val">Up to €100,000</span>
+            </li>
+            <li class="breakdown-item">
+              <span>Prime City Centers (Sofia / Varna)</span>
+              <span class="breakdown-val">€1,200–€3,327/m²</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 02: REGIONS & PRICING -->
+    <section id="regions">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 02</span>
+          <span class="dossier-meta">Regional Atlas &amp; Price Index</span>
+        </div>
+        <span class="dossier-meta">Interactive Explorer</span>
+      </div>
+
+      <h2 class="section-title">Coastal Hubs, Major Cities, and Mountain Resorts Compared</h2>
+      <p class="section-standfirst">
+        Price and livability vary sharply between major year-round cities, southern Black Sea resort towns, and alpine ski valleys. Select a region on the map to inspect its profile.
+      </p>
+
+      <div class="btn-row" style="margin-bottom: var(--space-md);">
+        <button type="button" class="btn active" id="filter-all" onclick="filterRegions('all')">All Regions (9)</button>
+        <button type="button" class="btn" id="filter-coast-city" onclick="filterRegions('coast-city')">Coastal Cities</button>
+        <button type="button" class="btn" id="filter-coast-resort" onclick="filterRegions('coast-resort')">Coastal Resorts</button>
+        <button type="button" class="btn" id="filter-urban-mountain" onclick="filterRegions('urban-mountain')">Inland &amp; Mountain</button>
+      </div>
+
+      <div class="atlas-grid">
+        <div class="map-frame">
+          <div id="bulgaria-map" role="region" aria-label="Interactive vector map of Bulgarian real estate regions"></div>
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-dot" style="background: var(--data-1);"></span> Coastal &amp; Inland Cities</span>
+            <span class="legend-item"><span class="legend-dot" style="background: var(--data-2);"></span> Black Sea Resorts</span>
+            <span class="legend-item"><span class="legend-dot" style="background: var(--data-3);"></span> Mountain &amp; Spa Belt</span>
+            <span style="margin-left: auto;">Vector boundaries: Natural Earth (public domain)</span>
+          </div>
+          <div class="region-pills-list" id="region-pills"></div>
+        </div>
+
+        <div class="region-detail-card" id="region-detail-panel">
+          <div>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+              <span class="tag tag-teal" id="reg-category">Coastal Hub</span>
+              <span class="index-num" id="reg-coords">42.50°N, 27.46°E</span>
+            </div>
+            <h3 class="card-title" id="reg-name" style="font-size: 1.6rem;">Burgas &amp; Sarafovo</h3>
+            <p class="prose" id="reg-summary" style="font-size: 0.95rem; margin-top: var(--space-xs);"></p>
+          </div>
+
+          <div class="region-metrics-grid">
+            <div>
+              <span class="mini-stat-label">Studio Entry</span>
+              <span class="mini-stat-val" id="reg-studio">—</span>
+            </div>
+            <div>
+              <span class="mini-stat-label">1-Bedroom (2-Room)</span>
+              <span class="mini-stat-val" id="reg-1bed">—</span>
+            </div>
+            <div>
+              <span class="mini-stat-label">2-Bedroom (3-Room)</span>
+              <span class="mini-stat-val" id="reg-2bed">—</span>
+            </div>
+            <div>
+              <span class="mini-stat-label">Houses / Villas</span>
+              <span class="mini-stat-val" id="reg-house">—</span>
+            </div>
+          </div>
+
+          <div class="aside-box" style="padding: var(--space-sm) var(--space-md);">
+            <span class="aside-label" id="reg-fit-label">Year-Round &amp; Fee Profile</span>
+            <p class="prose" id="reg-tradeoff" style="font-size: 0.9rem;"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Comparative Chart -->
+      <div class="chart-card" id="prices" style="margin-top: var(--space-xl);">
+        <div class="chart-header">
+          <div>
+            <span class="index-num">2026 ENTRY PRICE BENCHMARKS (EUR)</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">Starting Asking Prices by Municipality &amp; Resort</h3>
+            <p class="kpi-note" id="chart-subtitle">Comparing minimum entry prices for standard secondary and new-build units across key coastal and urban markets.</p>
+          </div>
+          <div class="btn-row" role="group" aria-label="Property size selector">
+            <button type="button" class="btn active" id="unit-studio" onclick="setChartUnit('studio')">Studios</button>
+            <button type="button" class="btn" id="unit-onebed" onclick="setChartUnit('onebed')">1-Bed (2-Room)</button>
+            <button type="button" class="btn" id="unit-twobed" onclick="setChartUnit('twobed')">2-Bed (3-Room)</button>
+            <button type="button" class="btn" id="unit-house" onclick="setChartUnit('house')">Houses / Villas</button>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="price-chart"></canvas>
+        </div>
+      </div>
+
+      <!-- Full Reference Table -->
+      <div class="table-wrap" style="margin-top: var(--space-lg);">
+        <table class="dossier-table">
+          <thead>
+            <tr>
+              <th>City / Resort</th>
+              <th>Profile</th>
+              <th>Avg €/m²</th>
+              <th>Studios (From)</th>
+              <th>1-Bed / 2-Room</th>
+              <th>2-Bed / 3-Room</th>
+              <th>Houses / Villas</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Sofia</strong></td>
+              <td>Capital &amp; economic hub</td>
+              <td class="num-col">€1,200–€3,300</td>
+              <td class="num-col">€65,000+ (apts)</td>
+              <td class="num-col">€65,000+</td>
+              <td class="num-col">€110,000+</td>
+              <td class="num-col">€100,000+</td>
+            </tr>
+            <tr>
+              <td><strong>Varna</strong></td>
+              <td>Northern Black Sea city</td>
+              <td class="num-col">~€3,327 (center)</td>
+              <td class="num-col">€50,000–€70,000</td>
+              <td class="num-col">€100,000</td>
+              <td class="num-col">€200,000</td>
+              <td class="num-col">€90,000–€300,000</td>
+            </tr>
+            <tr>
+              <td><strong>Burgas</strong></td>
+              <td>Southern Black Sea city</td>
+              <td class="num-col">€1,807–€2,000</td>
+              <td class="num-col">€40,000–€60,000</td>
+              <td class="num-col">€80,000</td>
+              <td class="num-col">€100,000</td>
+              <td class="num-col">€80,000–€270,000</td>
+            </tr>
+            <tr>
+              <td><strong>Plovdiv</strong></td>
+              <td>Second city · Inland hub</td>
+              <td class="num-col">Lower than Sofia</td>
+              <td class="num-col">€55,000 (apts)</td>
+              <td class="num-col">€55,000+</td>
+              <td class="num-col">€85,000+</td>
+              <td class="num-col">€85,000+</td>
+            </tr>
+            <tr>
+              <td><strong>Sunny Beach</strong></td>
+              <td>Major seasonal resort</td>
+              <td class="num-col">€800–€2,000</td>
+              <td class="num-col">€30,000–€56,000</td>
+              <td class="num-col">€45,000</td>
+              <td class="num-col">€60,000</td>
+              <td class="num-col">€150,000</td>
+            </tr>
+            <tr>
+              <td><strong>Nesebar</strong></td>
+              <td>Historic + Cherno More 3</td>
+              <td class="num-col">Varies by zone</td>
+              <td class="num-col">€32,000</td>
+              <td class="num-col">€45,000</td>
+              <td class="num-col">€85,000</td>
+              <td class="num-col">€150,000+</td>
+            </tr>
+            <tr>
+              <td><strong>Sveti Vlas</strong></td>
+              <td>Quiet family sea-mountain</td>
+              <td class="num-col">Mid–Upper coast</td>
+              <td class="num-col">€31,000–€55,000</td>
+              <td class="num-col">€51,500–€65,000</td>
+              <td class="num-col">€67,500–€90,000</td>
+              <td class="num-col">€200,000</td>
+            </tr>
+            <tr>
+              <td><strong>Ravda</strong></td>
+              <td>Low-key coastal town</td>
+              <td class="num-col">Mid coast</td>
+              <td class="num-col">€30,000–€45,000</td>
+              <td class="num-col">€48,000–€65,000</td>
+              <td class="num-col">€68,500–€90,000</td>
+              <td class="num-col">€200,000</td>
+            </tr>
+            <tr>
+              <td><strong>Pomorie</strong></td>
+              <td>Spa &amp; mud-lake town</td>
+              <td class="num-col">Mid coast</td>
+              <td class="num-col">€38,000–€55,000</td>
+              <td class="num-col">€47,000–€78,000</td>
+              <td class="num-col">€85,000–€120,000</td>
+              <td class="num-col">€200,000</td>
+            </tr>
+            <tr>
+              <td><strong>Sarafovo</strong></td>
+              <td>Burgas seaside suburb</td>
+              <td class="num-col">Suburban coast</td>
+              <td class="num-col">€36,000</td>
+              <td class="num-col">€46,000</td>
+              <td class="num-col">€80,000</td>
+              <td class="num-col">€160,000+</td>
+            </tr>
+            <tr>
+              <td><strong>Sozopol</strong></td>
+              <td>Scenic southern peninsula</td>
+              <td class="num-col">Upper coast</td>
+              <td class="num-col">€41,000–€55,000</td>
+              <td class="num-col">€67,500–€80,000</td>
+              <td class="num-col">€100,500–€180,000</td>
+              <td class="num-col">€300,000</td>
+            </tr>
+            <tr>
+              <td><strong>Bansko / Mountain</strong></td>
+              <td>Ski &amp; SPA (Borovets/Velingrad)</td>
+              <td class="num-col">Lift-dependent</td>
+              <td class="num-col">€35,000+</td>
+              <td class="num-col">€50,000+</td>
+              <td class="num-col">€75,000+</td>
+              <td class="num-col">€120,000–€395,000</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SECTION 03: ACQUISITION & HOLDING COST ESTIMATOR -->
+    <section id="calculator">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 03</span>
+          <span class="dossier-meta">Financial Modeling · Taxes &amp; Maintenance</span>
+        </div>
+        <span class="dossier-meta">Interactive Estimator</span>
+      </div>
+
+      <h2 class="section-title">What You Actually Pay: Closing &amp; Annual Carrying Costs</h2>
+      <p class="section-standfirst">
+        Bulgaria’s annual property tax is among the lowest in Europe, so your largest recurring variable is whether you buy in a managed resort complex or an ordinary city block.
+      </p>
+
+      <div class="btn-row" style="margin-bottom: var(--space-md);">
+        <span class="dossier-meta">Load Scenario:</span>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset(45000, 38, 'apt', 10, 3.0)">Kosharitsa / Resort Studio (€45k)</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset(80000, 62, 'apt', 0, 3.0)">Burgas City 1-Bed, Zero Fee (€80k)</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset(135000, 82, 'apt', 8, 3.0)">Sveti Vlas 2-Bed Complex (€135k)</button>
+        <button type="button" class="btn btn-secondary" onclick="applyPreset(120000, 125, 'house_noneu', 0, 3.0)">House w/ Plot, Non-EU (€120k)</button>
+      </div>
+
+      <div class="calc-shell">
+        <div class="calc-panel">
+          <div class="input-group">
+            <label class="input-label" for="num-price">
+              <span>Declared Purchase Price (EUR)</span>
+              <span id="lbl-price-hint">€30,000 – €400,000</span>
+            </label>
+            <div class="dual-control">
+              <input type="range" id="slider-price" min="25000" max="400000" step="1000" value="80000" oninput="syncPriceFromSlider(this.value)">
+              <input type="number" id="num-price" min="10000" max="2000000" step="1000" value="80000" oninput="syncPriceFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="num-area">
+              <span>Total Listed Area (m²)</span>
+              <span>Includes common building shares</span>
+            </label>
+            <div class="dual-control">
+              <input type="range" id="slider-area" min="25" max="250" step="1" value="62" oninput="syncAreaFromSlider(this.value)">
+              <input type="number" id="num-area" min="15" max="1000" step="1" value="62" oninput="syncAreaFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="card-grid-2" style="gap: var(--space-md);">
+            <div class="input-group">
+              <label class="input-label" for="sel-ownership">Buyer &amp; Property Structure</label>
+              <select id="sel-ownership" onchange="recalculateCosts()">
+                <option value="apt">Apartment (Personal Name — EU &amp; Non-EU)</option>
+                <option value="house_eu">House w/ Land (Personal Name — EU Citizen)</option>
+                <option value="house_noneu">House w/ Land (Bulgarian Company — Non-EU)</option>
+              </select>
+            </div>
+
+            <div class="input-group">
+              <label class="input-label" for="sel-tax-rate">Municipal Transfer Tax</label>
+              <select id="sel-tax-rate" onchange="recalculateCosts()">
+                <option value="2.5">2.5% (Lower municipality rate)</option>
+                <option value="3.0" selected>3.0% (Standard coastal/city rate)</option>
+                <option value="3.5">3.5% (Upper municipal bracket)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label" for="num-fee">
+              <span>Annual Maintenance Fee — Taksa Podderzhki (€/m²/yr)</span>
+              <span>€0 city · €6–€15 resort</span>
+            </label>
+            <div class="dual-control">
+              <input type="range" id="slider-fee" min="0" max="18" step="0.5" value="8" oninput="syncFeeFromSlider(this.value)">
+              <input type="number" id="num-fee" min="0" max="30" step="0.5" value="8" oninput="syncFeeFromNumber(this.value)">
+            </div>
+          </div>
+
+          <p class="kpi-note">
+            Note: Annual municipal property tax (0.15%–0.45%) is assessed on the municipality’s lower <em>cadastral tax valuation</em> (typically ~45%–60% of market price), not the full purchase price.
+          </p>
+        </div>
+
+        <div class="calc-panel" style="padding: 0; overflow: hidden;">
+          <div class="calc-result-hero">
+            <span class="aside-label">Total Cash Needed at Closing</span>
+            <div class="calc-big-num" id="out-total-cash">€84,080</div>
+            <p class="kpi-note" id="out-overhead-pct" style="margin-top: var(--space-xs); margin-bottom: 0;">
+              Includes €4,080 in one-time closing taxes &amp; registrations (5.1% above purchase price).
+            </p>
+          </div>
+
+          <div style="padding: var(--space-lg); display: flex; flex-direction: column; gap: var(--space-lg);">
+            <div>
+              <span class="index-num" style="display: block; margin-bottom: var(--space-sm);">UPFRONT CLOSING BREAKDOWN</span>
+              <ul class="breakdown-list">
+                <li class="breakdown-item">
+                  <span>Municipal transfer tax (<span id="out-tax-pct">3.0%</span>)</span>
+                  <span class="breakdown-val" id="out-transfer-tax">€2,400</span>
+                </li>
+                <li class="breakdown-item">
+                  <span>Notary &amp; legal verification (~1.5% est.)</span>
+                  <span class="breakdown-val" id="out-notary">€1,200</span>
+                </li>
+                <li class="breakdown-item">
+                  <span>Registry Agency entry (0.1%)</span>
+                  <span class="breakdown-val" id="out-registry">€80</span>
+                </li>
+                <li class="breakdown-item">
+                  <span>Post-sale Bulstat &amp; tax registration</span>
+                  <span class="breakdown-val" id="out-bulstat">€300</span>
+                </li>
+                <li class="breakdown-item" id="row-company-cost" style="display: none;">
+                  <span>Bulgarian company + corporate bank setup</span>
+                  <span class="breakdown-val" id="out-company">€700</span>
+                </li>
+              </ul>
+            </div>
+
+            <div style="border-top: var(--section-rule); padding-top: var(--space-md);">
+              <span class="index-num" style="display: block; margin-bottom: var(--space-sm);">ESTIMATED ANNUAL OWNERSHIP COST</span>
+              <ul class="breakdown-list">
+                <li class="breakdown-item">
+                  <span>Annual municipal property tax (est. 0.25% of cadastral value)</span>
+                  <span class="breakdown-val" id="out-annual-tax">€100/yr</span>
+                </li>
+                <li class="breakdown-item">
+                  <span>Complex maintenance fee (<span id="out-fee-desc">62 m² × €8</span>)</span>
+                  <span class="breakdown-val" id="out-annual-fee">€496/yr</span>
+                </li>
+                <li class="breakdown-item" style="font-weight: 700;">
+                  <span>Total Recurring Property Overhead</span>
+                  <span class="breakdown-val" id="out-annual-total" style="color: var(--secondary);">€596/yr</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: LEGAL PROCESS & DUE DILIGENCE -->
+    <section id="legal">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 04</span>
+          <span class="dossier-meta">Legal Framework &amp; Conveyancing</span>
+        </div>
+        <span class="dossier-meta">5-Step Procedure</span>
+      </div>
+
+      <h2 class="section-title">How Foreign Buyers Acquire Clean Title—and Avoid Common Traps</h2>
+      <p class="section-standfirst">
+        Apartments require only a valid passport, while standalone houses with land trigger company-formation rules for non-EU buyers—and every listing measures floor area differently than Western Europe.
+      </p>
+
+      <!-- Rule 1: Ownership & Measurement Cards -->
+      <div class="card-grid-2" style="margin-bottom: var(--space-xl);">
+        <div class="figure-card">
+          <span class="index-num">OWNERSHIP ELIGIBILITY</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Apartments vs. Land &amp; Houses</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <strong>Apartments &amp; Condos:</strong> Foreigners from non-EU countries can buy apartments freely in their personal name with just a passport—no Bulgarian residency or company is required, because land is not included in the deed.
+          </p>
+          <p class="prose" style="font-size: 0.9375rem;">
+            <strong>Houses with Land Plots:</strong> Non-EU individuals are prohibited from owning agricultural or construction land personally. To buy a house with a yard, buyers establish a Bulgarian company (~€300 registration over 3–4 weeks, plus €300–€400 for a corporate bank account) and title the land to that entity.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">MEASUREMENT RULE · OBSHTA PLOSHT</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Why 50 m² Listed Is ~42 m² Inside</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Bulgarian listings state <em>total area</em>, which blends net living space with exterior wall thickness and a pro-rata share of stairwells, corridors, elevators, and terraces. Adjust the listed size below to estimate usable interior floor space:
+          </p>
+          <div class="input-group" style="margin-top: var(--space-sm);">
+            <label class="input-label" for="slider-listed-sqm">
+              <span>Listed Total Area: <strong id="lbl-listed-sqm">60 m²</strong></span>
+              <span>Common share ~14%–18%</span>
+            </label>
+            <input type="range" id="slider-listed-sqm" min="30" max="180" step="2" value="60" oninput="updateAreaVisualizer(this.value)">
+          </div>
+          <div class="area-bar-track" aria-hidden="true">
+            <div class="area-seg-net" id="bar-net" style="width: 84%;">50.4 m² Net</div>
+            <div class="area-seg-common" id="bar-common" style="width: 16%;">9.6 m² Shares</div>
+          </div>
+          <p class="kpi-note" id="area-explain">
+            A 60 m² listed apartment typically delivers ~50.4 m² of usable net living area (including balcony) and ~9.6 m² of walls and common building shares.
+          </p>
+        </div>
+      </div>
+
+      <!-- 5-Step Transaction Stepper -->
+      <h3 class="card-title" style="margin-bottom: var(--space-sm);">The Five Stages of a Bulgarian Property Purchase</h3>
+      <div class="stepper-row" role="tablist" aria-label="Purchase stages">
+        <button type="button" class="step-btn active" id="step-btn-0" onclick="selectStep(0)">
+          <span class="step-num">STAGE 01</span>
+          <span class="step-name">Reservation &amp; Deposit</span>
+        </button>
+        <button type="button" class="step-btn" id="step-btn-1" onclick="selectStep(1)">
+          <span class="step-num">STAGE 02</span>
+          <span class="step-name">Legal Due Diligence</span>
+        </button>
+        <button type="button" class="step-btn" id="step-btn-2" onclick="selectStep(2)">
+          <span class="step-num">STAGE 03</span>
+          <span class="step-name">Preliminary &amp; Docs</span>
+        </button>
+        <button type="button" class="step-btn" id="step-btn-3" onclick="selectStep(3)">
+          <span class="step-num">STAGE 04</span>
+          <span class="step-name">Notary Deed Signing</span>
+        </button>
+        <button type="button" class="step-btn" id="step-btn-4" onclick="selectStep(4)">
+          <span class="step-num">STAGE 05</span>
+          <span class="step-name">Registry &amp; Bulstat</span>
+        </button>
+      </div>
+
+      <div class="figure-card" id="step-detail-box" style="margin-bottom: var(--space-md);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+          <span class="tag" id="step-tag">Typical Timeline: Days 1–3</span>
+          <span class="index-num" id="step-cost-tag">Deposit: €2,000–€3,000</span>
+        </div>
+        <h4 class="card-title" id="step-title">Stage 01: Reservation Agreement &amp; Deposit</h4>
+        <p class="prose" id="step-desc" style="font-size: 0.95rem;"></p>
+      </div>
+
+      <!-- Collapsible New-Build Acts -->
+      <details class="dossier-details" style="margin-bottom: var(--space-xl);">
+        <summary>
+          <span>New-Build Construction Stages: Understanding Act 14, Act 15, and Act 16</span>
+          <span class="dossier-meta">Expand Details</span>
+        </summary>
+        <div class="acts-grid">
+          <div>
+            <span class="index-num">ACT 14 · STRUCTURAL SHELL</span>
+            <p class="prose" style="font-size: 0.9rem; margin-top: var(--space-xs);">
+              Certifies completion of the building’s rough structural frame and roof. In staged off-plan contracts (e.g., 40% at signing, 30% at Act 14), this triggers the second major installment.
+            </p>
+          </div>
+          <div>
+            <span class="index-num">ACT 15 · CONSTRUCTION ACCEPTANCE</span>
+            <p class="prose" style="font-size: 0.9rem; margin-top: var(--space-xs);">
+              Confirms all building works, finishes, and installations are complete and accepted from the contractor. Typically triggers another 20% payment milestone before final commissioning.
+            </p>
+          </div>
+          <div>
+            <span class="index-num">ACT 16 · PERMIT FOR USE</span>
+            <p class="prose" style="font-size: 0.9rem; margin-top: var(--space-xs);">
+              Official municipal authorization to inhabit the building (final 10% payment). Never skip checking Act 16: buildings lacking Act 16 often remain on expensive industrial electricity tariffs rather than household rates.
+            </p>
+          </div>
+        </div>
+      </details>
+
+      <!-- Interactive Pre-Purchase Checklist (Persisted via notebookAppApi) -->
+      <div class="figure-card">
+        <div class="checklist-toolbar">
+          <div>
+            <span class="index-num">INTERACTIVE DUE DILIGENCE TRACKER</span>
+            <h3 class="card-title" style="margin-top: var(--space-xs);">Pre-Purchase Verification Checklist</h3>
+            <p class="kpi-note">Track the essential legal and technical checks before paying a non-refundable deposit or signing a Notary Deed.</p>
+          </div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem;">
+            <span class="dossier-meta" id="checklist-count">0 of 8 Verified</span>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="checklist-progress"></div>
+            </div>
+            <button type="button" class="btn btn-ghost" id="btn-reset-checklist" onclick="resetChecklist(this)" style="min-height: 36px; font-size: 0.8rem;">Reset checklist</button>
+          </div>
+        </div>
+
+        <div class="checklist-grid" id="checklist-container"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: RESIDENCY & FINANCING -->
+    <section id="residency">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 05</span>
+          <span class="dossier-meta">Immigration, Visas &amp; Financing</span>
+        </div>
+        <span class="dossier-meta">Regulatory Rules</span>
+      </div>
+
+      <h2 class="section-title">Residency Realities and Non-EU Financing Options</h2>
+      <p class="section-standfirst">
+        Owning Bulgarian real estate does not grant automatic residency—and non-EU buyers rarely qualify for local bank mortgages.
+      </p>
+
+      <div class="aside-box" style="margin-bottom: var(--space-lg);">
+        <span class="aside-label">Key Legal Distinction</span>
+        <p class="prose">
+          <strong>Property ownership ≠ Residence Permit.</strong> Buying a €50,000 coastal studio or a €150,000 city apartment gives you title to the property, not the right to reside in Bulgaria year-round. Non-EU owners who do not hold a separate residence permit remain bound by standard Schengen short-stay limits (up to 90 days in any 180-day period), and citizens of countries facing tourist-visa restrictions must qualify through a formal long-term residency ground.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="figure-card">
+          <span class="index-num">01 · SHORT-STAY VISITS</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">90 / 180-Day Stay Rules</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Foreign homeowners without a residence permit use their property as a seasonal base under Schengen short-stay rules (90 days per half-year), subject to their passport’s visa regime.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">02 · RETIREE ROUTE</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Pensioner Residence (Visa D)</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Foreign retirees who receive a state pension meeting minimum income thresholds and hold owned or rented accommodation in Bulgaria can apply for a Visa D and renewable long-term residence (<em>VNJ</em>).
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">03 · INVESTMENT THRESHOLD</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">600,000 BGN Property Basis</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Purchasing Bulgarian real estate at or above the statutory 600,000 BGN threshold (~€306,775) can serve as a direct legal basis for a residence permit, alongside standard supporting documentation.
+          </p>
+        </div>
+
+        <div class="figure-card">
+          <span class="index-num">04 · FINANCING REALITY</span>
+          <h3 class="card-title" style="margin-top: var(--space-xs);">Cash &amp; Developer Installments</h3>
+          <p class="prose" style="font-size: 0.9375rem;">
+            Bulgarian banks generally restrict mortgage lending to Bulgarian and EU citizens. Non-EU buyers typically purchase with cash or use developer installment plans (<em>rassrochka</em>) of 1–3 years (occasionally up to 10 years) on new builds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: PRACTICAL FIELD TIPS -->
+    <section id="tips">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Section 06</span>
+          <span class="dossier-meta">Practical Field Notes</span>
+        </div>
+        <span class="dossier-meta">Owner Lessons</span>
+      </div>
+
+      <h2 class="section-title">Six Practical Realities Only Visible After Moving In</h2>
+      <p class="section-standfirst">
+        Lessons distilled from year-round foreign homeowners and coastal property inspections across Burgas, Nesebar, Sveti Vlas, and inland villages.
+      </p>
+
+      <div class="card-grid-2">
+        <div class="figure-card card-wrapper">
+          <div class="tip-card-inner">
+            <span class="index-num">TIP · 01</span>
+            <div>
+              <h3 class="card-title">Verify “Bitov Tok” (Household Electricity) &amp; Unit Status</h3>
+              <p class="prose" style="font-size: 0.9375rem;">
+                Confirm the unit has an individual utility meter (<em>partita</em>) billed at the residential <strong>household tariff</strong> rather than commercial/industrial electricity rates, and check whether the title reads “apartment” vs. “atelier/studio,” which can affect tariffs and municipal registration.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card card-wrapper">
+          <div class="tip-card-inner">
+            <span class="index-num">TIP · 02</span>
+            <div>
+              <h3 class="card-title">Weigh Zero-Fee Buildings Against Managed Complexes</h3>
+              <p class="prose" style="font-size: 0.9375rem;">
+                No-fee city apartments save €300–€1,000+ per year and avoid resort rules, but cost roughly 30% more upfront in comparable areas and require coordinating stairwell power, lift repairs, and cleaning directly with neighbors in Bulgarian.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card card-wrapper">
+          <div class="tip-card-inner">
+            <span class="index-num">TIP · 03</span>
+            <div>
+              <h3 class="card-title">Solar Exposure Dictates Winter Comfort</h3>
+              <p class="prose" style="font-size: 0.9375rem;">
+                Many resort buildings lack central heating. South- and west-facing windows provide strong passive solar warmth on sunny winter afternoons, lowering heating bills—while requiring efficient AC (plus airflow deflectors) for July and August.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card card-wrapper">
+          <div class="tip-card-inner">
+            <span class="index-num">TIP · 04</span>
+            <div>
+              <h3 class="card-title">Plan Storage Early in Compact Coastal Layouts</h3>
+              <p class="prose" style="font-size: 0.9375rem;">
+                Newer 35–55 m² coastal apartments rarely come with basement storage rooms. Owners maximize livability with floor-to-ceiling cabinetry, lift-up storage beds, sliding countertop extensions, and checking entryway electrical outlets before finishing walls.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card card-wrapper">
+          <div class="tip-card-inner">
+            <span class="index-num">TIP · 05</span>
+            <div>
+              <h3 class="card-title">Check Surrounding Plots Before Buying “Sea or Mountain Views”</h3>
+              <p class="prose" style="font-size: 0.9375rem;">
+                Coastal municipalities such as Burgas and Varna continue permitting thousands of new apartments per quarter. Before paying a premium for an open view, inspect adjacent vacant plots and zoning plans so your outlook is not built out two years later.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card card-wrapper">
+          <div class="tip-card-inner">
+            <span class="index-num">TIP · 06</span>
+            <div>
+              <h3 class="card-title">For Rental Yield, Stay Within 400 Meters of the Beach or Lift</h3>
+              <p class="prose" style="font-size: 0.9375rem;">
+                If seasonal rental income matters, proximity drives occupancy: coastal listings within ~400 m of sandy beaches (Sunny Beach, Nesebar, Sveti Vlas) or ski apartments within easy walk of the Bansko gondola consistently outperform inland resort blocks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER / SOURCES -->
+    <footer class="dossier-footer">
+      <div class="dossier-bar" style="margin-bottom: var(--space-xs);">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Sources &amp; Scope</span>
+          <span class="dossier-meta">Purely Informational Buyer Resource</span>
+        </div>
+        <span class="dossier-meta">No Direct Sales or Brokerage</span>
+      </div>
+      <p style="margin: 0;">
+        <strong>Source Material &amp; Data Grounding:</strong> Compiled from 2026 Bulgarian property market listings, regional price tables, and legal purchase guides (Realting Bulgaria, BolgarskiyDom 2026 Price Index, Premier Realty Master Burgas FAQ, Bulgarian Properties) as well as October 2026 market briefings (Bolgarskiy Dnevnik) and long-term buyer case interviews (IvanovBolgaria).
+      </p>
+      <p style="margin: 0;">
+        <strong>Disclaimer:</strong> Municipal transfer tax rates (2.5%–3.5%), cadastral valuations, and visa/residency regulations vary by municipality and applicant citizenship. Always verify property title, Act 16 status, and current statutory thresholds with an independent Bulgarian lawyer prior to signing binding contracts.
+      </p>
+    </footer>
+
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    /* ========================================================================
+       1. DATA DEFINITIONS (Backtick literals throughout for safety)
+       ======================================================================== */
+    const REGIONS = [
+      {
+        id: `burgas`,
+        name: `Burgas & Sarafovo`,
+        group: `coast-city`,
+        categoryLabel: `Southern Coastal City`,
+        lat: 42.5048,
+        lon: 27.4626,
+        colorToken: `--data-1`,
+        studio: `€36,000–€60,000`,
+        oneBed: `€46,000–€80,000`,
+        twoBed: `€80,000–€100,000`,
+        house: `€80,000–€270,000`,
+        summary: `Major year-round port and regional capital with an international airport, hospitals, parks, and direct rail/bus links. Suburban Sarafovo blends seaside access with residential calm.`,
+        tradeoff: `High year-round livability and strong local services. Ordinary city apartments carry €0 resort maintenance fees; average city 2-room units run ~€2,000/m² (3-room ~€1,807/m²).`
+      },
+      {
+        id: `varna`,
+        name: `Varna`,
+        group: `coast-city`,
+        categoryLabel: `Northern Coastal Metropolis`,
+        lat: 43.2141,
+        lon: 27.9147,
+        colorToken: `--data-1`,
+        studio: `€50,000–€70,000`,
+        oneBed: `€100,000+`,
+        twoBed: `€200,000+`,
+        house: `€90,000–€300,000`,
+        summary: `Bulgaria’s largest Black Sea city, combining university/commercial life, an international airport, and coastal parks. Generally priced higher than the Burgas region.`,
+        tradeoff: `Central apartments average ~€3,327/m². Ideal for permanent relocation and employment, though entry costs on the coast are noticeably steeper than southern resorts.`
+      },
+      {
+        id: `sunnybeach`,
+        name: `Sunny Beach & Kosharitsa`,
+        group: `coast-resort`,
+        categoryLabel: `High-Liquidity Resort Belt`,
+        lat: 42.6968,
+        lon: 27.7104,
+        colorToken: `--data-2`,
+        studio: `€30,000–€56,000`,
+        oneBed: `€45,000+`,
+        twoBed: `€60,000+`,
+        house: `€150,000+`,
+        summary: `Bulgaria’s largest resort with wide sandy beaches, shops, clinics, and aqua parks. Nearby Kosharitsa (3 km inland, 100 m elevation) offers quiet hillside views over the bay.`,
+        tradeoff: `Most affordable coastal entry (€800–€2,000/m²), but 2026 resale volume cooled ~40% and many complexes charge €8–€15/m²/yr fees and empty out in winter.`
+      },
+      {
+        id: `nesebar`,
+        name: `Nesebar & Ravda`,
+        group: `coast-resort`,
+        categoryLabel: `Historic Coast & Residential`,
+        lat: 42.6592,
+        lon: 27.7360,
+        colorToken: `--data-2`,
+        studio: `€30,000–€45,000`,
+        oneBed: `€45,000–€65,000`,
+        twoBed: `€68,500–€90,000`,
+        house: `€150,000–€200,000`,
+        summary: `Nesebar pairs a UNESCO-listed Old Town peninsula with modern year-round quarters like Cherno More 3. Adjacent Ravda attracts families and remote workers seeking quiet seaside living.`,
+        tradeoff: `Stronger off-season community than Sunny Beach, with new residential buildings often offering zero maintenance fees—though prime waterfront units command higher premiums.`
+      },
+      {
+        id: `svetivlas`,
+        name: `Sveti Vlas`,
+        group: `coast-resort`,
+        categoryLabel: `Family & Sea-Mountain Resort`,
+        lat: 42.7136,
+        lon: 27.7576,
+        colorToken: `--data-2`,
+        studio: `€31,000–€55,000`,
+        oneBed: `€51,500–€65,000`,
+        twoBed: `€67,500–€90,000`,
+        house: `€200,000+`,
+        summary: `Nestled where the Stara Planina mountains meet the sea, known for clean beaches, modern residential complexes, a yacht marina, and a quieter atmosphere away from nightclubs.`,
+        tradeoff: `Popular with families and retirees for extended stays. Expect higher complex standards alongside typical €8–€15/m²/yr maintenance fees in managed developments.`
+      },
+      {
+        id: `pomorie`,
+        name: `Pomorie & Sozopol`,
+        group: `coast-resort`,
+        categoryLabel: `Spa Coast & Southern Heritage`,
+        lat: 42.5588,
+        lon: 27.6439,
+        colorToken: `--data-2`,
+        studio: `€38,000–€55,000`,
+        oneBed: `€47,000–€80,000`,
+        twoBed: `€85,000–€180,000`,
+        house: `€200,000–€300,000`,
+        summary: `Pomorie is famed for its year-round balneological mud baths and salt lake; further south, Sozopol offers historic cobblestone charm and dramatic coastal coves.`,
+        tradeoff: `Pomorie works well for year-round wellness living near Burgas airport; Sozopol carries higher entry prices and a more pronounced summer tourist rhythm.`
+      },
+      {
+        id: `sofia`,
+        name: `Sofia`,
+        group: `urban-mountain`,
+        categoryLabel: `National Capital`,
+        lat: 42.6977,
+        lon: 23.3219,
+        colorToken: `--data-1`,
+        studio: `€65,000+ (apts)`,
+        oneBed: `€65,000–€120,000`,
+        twoBed: `€110,000–€220,000`,
+        house: `€100,000+`,
+        summary: `Bulgaria’s political, commercial, and aviation hub at the foot of Mount Vitosha, offering the deepest job market, international schools, and year-round liquidity.`,
+        tradeoff: `Central apartments range from €1,200 to €3,300/m², making it the most expensive inland market—best suited for permanent relocation or long-term urban tenancy.`
+      },
+      {
+        id: `plovdiv`,
+        name: `Plovdiv`,
+        group: `urban-mountain`,
+        categoryLabel: `Second City · Cultural Hub`,
+        lat: 42.1354,
+        lon: 24.7453,
+        colorToken: `--data-1`,
+        studio: `€55,000+ (apts)`,
+        oneBed: `€55,000–€85,000`,
+        twoBed: `€85,000+`,
+        house: `€85,000+`,
+        summary: `Bulgaria’s second-largest city, an active industrial and cultural center in the Thracian plain with more accessible urban pricing than Sofia.`,
+        tradeoff: `Strong domestic housing market with lower entry thresholds than Sofia or central Varna; hot summers and continental winters.`
+      },
+      {
+        id: `bansko`,
+        name: `Bansko & Mountain Belt`,
+        group: `urban-mountain`,
+        categoryLabel: `Ski & Thermal SPA Regions`,
+        lat: 41.8384,
+        lon: 23.4885,
+        colorToken: `--data-3`,
+        studio: `€35,000+`,
+        oneBed: `€50,000+`,
+        twoBed: `€75,000+`,
+        house: `€120,000–€395,000`,
+        summary: `Led by Bansko (Pirin Mountains), Borovets (Rila), and Pamporovo (Rhodopes), with snow cover lasting up to 150 days/year at altitude—plus thermal spa towns like Velingrad and Sandanski.`,
+        tradeoff: `Harsher mountain winters require solid insulation and heating. Rental performance hinges tightly on walking distance to ski lifts; remote-worker communities stay active year-round in Bansko.`
+      }
+    ];
+
+    const CHART_DATA = {
+      studio: {
+        subtitle: `Minimum starting asking prices (€) for studios / entry apartments across major 2026 markets.`,
+        labels: [`Sunny Beach`, `Ravda`, `Sveti Vlas`, `Nesebar`, `Bansko`, `Sarafovo`, `Pomorie`, `Sozopol`, `Plovdiv`, `Burgas`, `Varna`, `Sofia`],
+        values: [30000, 30000, 31000, 32000, 35000, 36000, 38000, 41000, 55000, 60000, 70000, 65000]
+      },
+      onebed: {
+        subtitle: `Typical starting asking prices (€) for 1-bedroom (Bulgarian “2-room”) apartments.`,
+        labels: [`Sunny Beach`, `Nesebar`, `Sarafovo`, `Ravda`, `Bansko`, `Sveti Vlas`, `Plovdiv`, `Pomorie`, `Sozopol`, `Burgas`, `Sofia`, `Varna`],
+        values: [45000, 45000, 46000, 48000, 50000, 51500, 55000, 78000, 80000, 80000, 95000, 100000]
+      },
+      twobed: {
+        subtitle: `Typical starting asking prices (€) for 2-bedroom (Bulgarian “3-room”) apartments.`,
+        labels: [`Sunny Beach`, `Sveti Vlas`, `Ravda`, `Bansko`, `Sarafovo`, `Nesebar`, `Plovdiv`, `Burgas`, `Pomorie`, `Sofia`, `Sozopol`, `Varna`],
+        values: [60000, 67500, 68500, 75000, 80000, 85000, 85000, 100000, 120000, 130000, 180000, 200000]
+      },
+      house: {
+        subtitle: `Starting asking prices (€) for standalone houses and resort villas (excludes fixer-upper rural cottages).`,
+        labels: [`Plovdiv Area`, `Sofia Suburbs`, `Bansko / Rila`, `Sunny Beach`, `Sveti Vlas`, `Ravda`, `Pomorie`, `Burgas`, `Varna`, `Sozopol`],
+        values: [85000, 100000, 120000, 150000, 200000, 200000, 200000, 270000, 300000, 300000]
+      }
+    };
+
+    const LEGAL_STEPS = [
+      {
+        tag: `Typical Timeline: Days 1–3`,
+        cost: `Deposit: €2,000–€3,000`,
+        title: `Stage 01: Reservation Agreement & Deposit`,
+        desc: `Once you select a property, you sign a reservation agreement and transfer a holding deposit (commonly €2,000–€3,000) to a designated account. This removes the unit from the market while legal checks begin.`
+      },
+      {
+        tag: `Typical Timeline: Week 1–2`,
+        cost: `Independent Legal Review`,
+        title: `Stage 02: Property Register & Encumbrance Checks`,
+        desc: `An independent lawyer verifies the seller’s title in the Property Register, confirms there are no mortgages, foreclosures, or court disputes, verifies Act 16 (Permit for Use), and checks for unpaid municipal, utility, or complex maintenance debts.`
+      },
+      {
+        tag: `Typical Timeline: 5–30 Days`,
+        cost: `Preliminary Contract (~10% down)`,
+        title: `Stage 03: Preliminary Contract & Document Pack`,
+        desc: `For staged purchases or standard timelines, parties sign a Preliminary Contract (often with a 10% deposit). Meanwhile, the seller gathers the municipal tax valuation certificate, cadastral scheme, current Notary Deed, and tax-clearance certificate.`
+      },
+      {
+        tag: `Typical Timeline: Weeks 2–4`,
+        cost: `Balance + 4%–5% Closing Taxes`,
+        title: `Stage 04: Notary Deed Execution & Payment`,
+        desc: `Buyer (in person with a passport, or via notarized Power of Attorney) and seller meet before a local Bulgarian notary. The full purchase balance, municipal transfer tax (2.5%–3.5%), and notary fees (~1%–1.5%) are settled upon signing.`
+      },
+      {
+        tag: `Timeline: 4–7 Days + 2 Months`,
+        cost: `0.1% Registry + ≤€300 Bulstat`,
+        title: `Stage 05: Court Registration & Municipal Declaration`,
+        desc: `Within 4–7 working days, the Notary Deed is entered into the Registry Agency, legally transferring ownership. Within 2 months of purchase, foreign owners register for a Bulstat number and declare the property at the Municipal Tax Office.`
+      }
+    ];
+
+    const CHECKLIST_ITEMS = [
+      {
+        id: `chk_owner`,
+        title: `Verify Seller Ownership in Property Register`,
+        desc: `Confirm the seller on the Notary Deed matches the current Registry Agency extract with no co-owners omitted.`
+      },
+      {
+        id: `chk_encumbrance`,
+        title: `Obtain Certificate of No Encumbrances`,
+        desc: `Ensure zero active mortgages, liens, foreclosures, or pending litigation attach to the unit.`
+      },
+      {
+        id: `chk_act16`,
+        title: `Confirm Act 16 (Permit for Use)`,
+        desc: `Verify completed buildings hold Act 16; new-build contracts without it must specify Act 14/15/16 dates and delay penalties.`
+      },
+      {
+        id: `chk_tariff`,
+        title: `Check Household Electricity Tariff (Bitov Tok)`,
+        desc: `Confirm an individual utility meter (partita) billed at residential rates—not industrial electricity or commercial atelier rates.`
+      },
+      {
+        id: `chk_debts`,
+        title: `Clear Tax, Utility & Maintenance Arrears`,
+        desc: `Obtain written confirmation from the management company and municipality that no unpaid taksa podderzhki or water/power bills exist.`
+      },
+      {
+        id: `chk_area`,
+        title: `Distinguish Net Living Area vs. Total Area`,
+        desc: `Request the cadastral breakdown separating usable interior floor space from exterior walls and common building shares.`
+      },
+      {
+        id: `chk_lawyer`,
+        title: `Retain an Independent Bulgarian Lawyer`,
+        desc: `Have your own counsel review the Preliminary Contract, Notary Deed, and Power of Attorney before wiring funds.`
+      },
+      {
+        id: `chk_bulstat`,
+        title: `Complete Bulstat & Municipal Tax Filing`,
+        desc: `Budget up to €300 and ensure registration at the Registry Agency (7 days) and Municipal Tax Office (within 2 months).`
+      }
+    ];
+
+    /* ========================================================================
+       2. STATE MANAGEMENT
+       ======================================================================== */
+    let activeRegionId = `burgas`;
+    let activeFilter = `all`;
+    let activeChartUnit = `studio`;
+    let priceChartInstance = null;
+    let checkedItems = {};
+
+    function getToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      const payload = {
+        activeRegionId: activeRegionId,
+        activeChartUnit: activeChartUnit,
+        checkedItems: checkedItems
+      };
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(payload);
+        } catch (err) {
+          /* Silently ignore persistence errors in offline preview */
+        }
+      }
+    }
+
+    /* ========================================================================
+       3. INTERACTIVE VECTOR MAP (D3 + Natural Earth countries-50m.json)
+       ======================================================================== */
+    let mapSvg = null;
+    let mapProjection = null;
+
+    function initMap() {
+      const container = document.getElementById(`bulgaria-map`);
+      if (!container || typeof d3 === `undefined` || typeof topojson === `undefined`) return;
+
+      const width = container.clientWidth || 600;
+      const height = container.clientHeight || 420;
+
+      container.innerHTML = ``;
+      mapSvg = d3.select(container)
+        .append(`svg`)
+        .attr(`viewBox`, `0 0 ` + width + ` ` + height)
+        .attr(`preserveAspectRatio`, `xMidYMid meet`)
+        .attr(`role`, `img`)
+        .attr(`aria-label`, `Map of Bulgaria showing major coastal, urban, and mountain real estate regions`);
+
+      mapProjection = d3.geoMercator()
+        .center([25.55, 42.72])
+        .scale(Math.min(width * 6.8, height * 9.8))
+        .translate([width / 2, height / 2]);
+
+      const pathGen = d3.geoPath(mapProjection);
+
+      fetch(`https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-50m.json`)
+        .then(function(r) { return r.json(); })
+        .then(function(topo) {
+          const countries = topojson.feature(topo, topo.objects.countries);
+
+          mapSvg.append(`g`)
+            .selectAll(`path`)
+            .data(countries.features)
+            .join(`path`)
+            .attr(`d`, pathGen)
+            .attr(`fill`, function(d) {
+              return d.properties && d.properties.name === `Bulgaria`
+                ? getToken(`--map-bulgaria`)
+                : getToken(`--map-neighbor`);
+            })
+            .attr(`stroke`, function(d) {
+              return d.properties && d.properties.name === `Bulgaria`
+                ? getToken(`--outline`)
+                : getToken(`--outline-variant`);
+            })
+            .attr(`stroke-width`, function(d) {
+              return d.properties && d.properties.name === `Bulgaria` ? 1.5 : 0.8;
+            });
+
+          /* Black Sea label */
+          const seaPt = mapProjection([28.45, 42.95]);
+          if (seaPt) {
+            mapSvg.append(`text`)
+              .attr(`x`, seaPt[0])
+              .attr(`y`, seaPt[1])
+              .attr(`text-anchor`, `middle`)
+              .attr(`font-family`, getToken(`--font-label`))
+              .attr(`font-size`, `11px`)
+              .attr(`letter-spacing`, `0.12em`)
+              .attr(`fill`, getToken(`--secondary`))
+              .text(`BLACK SEA`);
+          }
+
+          renderMapMarkers();
+        })
+        .catch(function() {
+          container.innerHTML = `<div style="padding:2rem;color:var(--on-surface-variant);">Vector map could not load offline. Use the region buttons below to explore all 9 markets.</div>`;
+        });
+    }
+
+    function renderMapMarkers() {
+      if (!mapSvg || !mapProjection) return;
+      mapSvg.selectAll(`g.marker-layer`).remove();
+
+      const filtered = REGIONS.filter(function(r) {
+        return activeFilter === `all` || r.group === activeFilter;
+      });
+
+      const layer = mapSvg.append(`g`).attr(`class`, `marker-layer`);
+
+      filtered.forEach(function(reg) {
+        const pt = mapProjection([reg.lon, reg.lat]);
+        if (!pt) return;
+
+        const isSelected = reg.id === activeRegionId;
+        const g = layer.append(`g`)
+          .attr(`transform`, `translate(` + pt[0] + `,` + pt[1] + `)`)
+          .style(`cursor`, `pointer`)
+          .on(`click`, function() {
+            selectRegion(reg.id);
+          });
+
+        if (isSelected) {
+          g.append(`circle`)
+            .attr(`r`, 14)
+            .attr(`fill`, getToken(`--primary-container`))
+            .attr(`fill-opacity`, 0.45)
+            .attr(`stroke`, getToken(`--outline`))
+            .attr(`stroke-width`, 1.2);
+        }
+
+        g.append(`circle`)
+          .attr(`r`, isSelected ? 7.5 : 6)
+          .attr(`fill`, getToken(reg.colorToken))
+          .attr(`stroke`, getToken(`--surface-container-low`))
+          .attr(`stroke-width`, 2);
+
+        const labelOffsetY = reg.id === `svetivlas` ? -12 : (reg.id === `nesebar` ? 16 : (reg.id === `pomorie` ? 16 : -11));
+        const labelAnchor = reg.lon > 27.3 ? `end` : `middle`;
+        const labelOffsetX = reg.lon > 27.3 ? -10 : 0;
+
+        g.append(`text`)
+          .attr(`x`, labelOffsetX)
+          .attr(`y`, labelOffsetY)
+          .attr(`text-anchor`, labelAnchor)
+          .attr(`font-family`, getToken(`--font-body`))
+          .attr(`font-size`, isSelected ? `12px` : `11px`)
+          .attr(`font-weight`, isSelected ? `700` : `600`)
+          .attr(`fill`, getToken(`--on-surface`))
+          .attr(`paint-order`, `stroke`)
+          .attr(`stroke`, getToken(`--surface-container-low`))
+          .attr(`stroke-width`, 3)
+          .text(reg.name.split(` &`)[0]);
+      });
+    }
+
+    function renderRegionPills() {
+      const container = document.getElementById(`region-pills`);
+      if (!container) return;
+
+      const filtered = REGIONS.filter(function(r) {
+        return activeFilter === `all` || r.group === activeFilter;
+      });
+
+      container.innerHTML = filtered.map(function(r) {
+        const activeCls = r.id === activeRegionId ? ` active` : ``;
+        return `<button type="button" class="region-chip-btn` + activeCls + `" onclick="selectRegion('` + r.id + `')">` + r.name + `</button>`;
+      }).join(``);
+    }
+
+    function filterRegions(group) {
+      activeFilter = group;
+      const btnIds = {
+        all: `filter-all`,
+        'coast-city': `filter-coast-city`,
+        'coast-resort': `filter-coast-resort`,
+        'urban-mountain': `filter-urban-mountain`
+      };
+      Object.keys(btnIds).forEach(function(k) {
+        const el = document.getElementById(btnIds[k]);
+        if (el) el.classList.toggle(`active`, k === group);
+      });
+
+      const visible = REGIONS.filter(function(r) {
+        return group === `all` || r.group === group;
+      });
+      if (visible.length > 0 && !visible.some(function(r) { return r.id === activeRegionId; })) {
+        activeRegionId = visible[0].id;
+        updateRegionDetail();
+      }
+      renderRegionPills();
+      renderMapMarkers();
+    }
+
+    function selectRegion(id) {
+      activeRegionId = id;
+      updateRegionDetail();
+      renderRegionPills();
+      renderMapMarkers();
+      persistState();
+    }
+
+    function updateRegionDetail() {
+      const reg = REGIONS.find(function(r) { return r.id === activeRegionId; }) || REGIONS[0];
+      const setEl = function(id, text) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = text;
+      };
+      setEl(`reg-category`, reg.categoryLabel);
+      setEl(`reg-coords`, reg.lat.toFixed(2) + `°N, ` + reg.lon.toFixed(2) + `°E`);
+      setEl(`reg-name`, reg.name);
+      setEl(`reg-summary`, reg.summary);
+      setEl(`reg-studio`, reg.studio);
+      setEl(`reg-1bed`, reg.oneBed);
+      setEl(`reg-2bed`, reg.twoBed);
+      setEl(`reg-house`, reg.house);
+      setEl(`reg-tradeoff`, reg.tradeoff);
+    }
+
+    /* ========================================================================
+       4. COMPARATIVE PRICE CHART (Chart.js)
+       ======================================================================== */
+    function initOrUpdatePriceChart() {
+      const canvas = document.getElementById(`price-chart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const dataSet = CHART_DATA[activeChartUnit] || CHART_DATA.studio;
+      const subEl = document.getElementById(`chart-subtitle`);
+      if (subEl) subEl.textContent = dataSet.subtitle;
+
+      const primaryColor = getToken(`--data-1`);
+      const highlightColor = getToken(`--data-2`);
+      const gridColor = getToken(`--outline-variant`);
+      const textColor = getToken(`--on-surface-variant`);
+
+      const barColors = dataSet.labels.map(function(lbl) {
+        return (lbl === `Burgas` || lbl === `Sofia` || lbl === `Varna`) ? primaryColor : highlightColor;
+      });
+
+      if (priceChartInstance) {
+        priceChartInstance.data.labels = dataSet.labels;
+        priceChartInstance.data.datasets[0].data = dataSet.values;
+        priceChartInstance.data.datasets[0].backgroundColor = barColors;
+        priceChartInstance.update();
+        return;
+      }
+
+      priceChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: dataSet.labels,
+          datasets: [{
+            label: `Starting Price (EUR)`,
+            data: dataSet.values,
+            backgroundColor: barColors,
+            borderRadius: 3,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function(ctx) {
+                  return ` From €` + Number(ctx.raw).toLocaleString(`en-US`);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: {
+                color: textColor,
+                font: { family: `Geist Mono, monospace`, size: 11 },
+                callback: function(v) { return `€` + (v / 1000) + `k`; }
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: getToken(`--on-surface`),
+                font: { family: `Plus Jakarta Sans, sans-serif`, size: 12, weight: `600` }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function setChartUnit(unit) {
+      activeChartUnit = unit;
+      const mapIds = {
+        studio: `unit-studio`,
+        onebed: `unit-onebed`,
+        twobed: `unit-twobed`,
+        house: `unit-house`
+      };
+      Object.keys(mapIds).forEach(function(k) {
+        const el = document.getElementById(mapIds[k]);
+        if (el) el.classList.toggle(`active`, k === unit);
+      });
+      initOrUpdatePriceChart();
+      persistState();
+    }
+
+    /* ========================================================================
+       5. ACQUISITION & CARRYING COST ESTIMATOR (Dual-Input Sync)
+       ======================================================================== */
+    function syncPriceFromSlider(val) {
+      const numEl = document.getElementById(`num-price`);
+      if (numEl) numEl.value = val;
+      recalculateCosts();
+    }
+    function syncPriceFromNumber(val) {
+      const sliderEl = document.getElementById(`slider-price`);
+      if (sliderEl) sliderEl.value = Math.min(400000, Math.max(25000, Number(val) || 25000));
+      recalculateCosts();
+    }
+    function syncAreaFromSlider(val) {
+      const numEl = document.getElementById(`num-area`);
+      if (numEl) numEl.value = val;
+      recalculateCosts();
+    }
+    function syncAreaFromNumber(val) {
+      const sliderEl = document.getElementById(`slider-area`);
+      if (sliderEl) sliderEl.value = Math.min(250, Math.max(25, Number(val) || 25));
+      recalculateCosts();
+    }
+    function syncFeeFromSlider(val) {
+      const numEl = document.getElementById(`num-fee`);
+      if (numEl) numEl.value = val;
+      recalculateCosts();
+    }
+    function syncFeeFromNumber(val) {
+      const sliderEl = document.getElementById(`slider-fee`);
+      if (sliderEl) sliderEl.value = Math.min(18, Math.max(0, Number(val) || 0));
+      recalculateCosts();
+    }
+
+    function applyPreset(price, area, ownership, fee, taxRate) {
+      const pSlider = document.getElementById(`slider-price`);
+      const pNum = document.getElementById(`num-price`);
+      const aSlider = document.getElementById(`slider-area`);
+      const aNum = document.getElementById(`num-area`);
+      const fSlider = document.getElementById(`slider-fee`);
+      const fNum = document.getElementById(`num-fee`);
+      const oSel = document.getElementById(`sel-ownership`);
+      const tSel = document.getElementById(`sel-tax-rate`);
+
+      if (pSlider) pSlider.value = price;
+      if (pNum) pNum.value = price;
+      if (aSlider) aSlider.value = area;
+      if (aNum) aNum.value = area;
+      if (fSlider) fSlider.value = fee;
+      if (fNum) fNum.value = fee;
+      if (oSel) oSel.value = ownership;
+      if (tSel) tSel.value = String(taxRate.toFixed(1));
+
+      recalculateCosts();
+    }
+
+    function recalculateCosts() {
+      const priceEl = document.getElementById(`num-price`);
+      const areaEl = document.getElementById(`num-area`);
+      const feeEl = document.getElementById(`num-fee`);
+      const ownerEl = document.getElementById(`sel-ownership`);
+      const taxEl = document.getElementById(`sel-tax-rate`);
+
+      const price = Math.max(0, Number(priceEl ? priceEl.value : 80000) || 0);
+      const area = Math.max(0, Number(areaEl ? areaEl.value : 62) || 0);
+      const feeRate = Math.max(0, Number(feeEl ? feeEl.value : 8) || 0);
+      const ownership = ownerEl ? ownerEl.value : `apt`;
+      const taxPct = Number(taxEl ? taxEl.value : 3.0) || 3.0;
+
+      const transferTax = Math.round(price * (taxPct / 100));
+      const notary = Math.round(price * 0.015);
+      const registry = Math.round(price * 0.001);
+      const bulstat = 300;
+      const companyCost = ownership === `house_noneu` ? 700 : 0;
+
+      const totalClosingFees = transferTax + notary + registry + bulstat + companyCost;
+      const totalCash = price + totalClosingFees;
+      const overheadPct = price > 0 ? ((totalClosingFees / price) * 100).toFixed(1) : `0.0`;
+
+      /* Municipal annual tax assessed on cadastral value (~50% of market value at ~0.25%) */
+      const annualTax = Math.max(25, Math.round(price * 0.5 * 0.0025));
+      const annualFee = Math.round(area * feeRate);
+      const annualTotal = annualTax + annualFee;
+
+      const fmt = function(n) { return `€` + Number(n).toLocaleString(`en-US`); };
+      const setText = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+
+      setText(`out-total-cash`, fmt(totalCash));
+      setText(`out-overhead-pct`, `Includes ` + fmt(totalClosingFees) + ` in one-time closing costs (` + overheadPct + `% above purchase price).`);
+      setText(`out-tax-pct`, taxPct.toFixed(1) + `%`);
+      setText(`out-transfer-tax`, fmt(transferTax));
+      setText(`out-notary`, fmt(notary));
+      setText(`out-registry`, fmt(registry));
+      setText(`out-bulstat`, fmt(bulstat));
+
+      const compRow = document.getElementById(`row-company-cost`);
+      if (compRow) compRow.style.display = companyCost > 0 ? `flex` : `none`;
+      setText(`out-company`, fmt(companyCost));
+
+      setText(`out-annual-tax`, fmt(annualTax) + `/yr`);
+      setText(`out-fee-desc`, area + ` m² × €` + feeRate);
+      setText(`out-annual-fee`, fmt(annualFee) + `/yr`);
+      setText(`out-annual-total`, fmt(annualTotal) + `/yr`);
+    }
+
+    /* ========================================================================
+       6. AREA VISUALIZER & LEGAL STEPPER
+       ======================================================================== */
+    function updateAreaVisualizer(val) {
+      const total = Number(val) || 60;
+      const net = (total * 0.84).toFixed(1);
+      const common = (total * 0.16).toFixed(1);
+
+      const lbl = document.getElementById(`lbl-listed-sqm`);
+      const barNet = document.getElementById(`bar-net`);
+      const barCommon = document.getElementById(`bar-common`);
+      const explain = document.getElementById(`area-explain`);
+
+      if (lbl) lbl.textContent = total + ` m²`;
+      if (barNet) barNet.textContent = net + ` m² Net`;
+      if (barCommon) barCommon.textContent = common + ` m² Shares`;
+      if (explain) {
+        explain.textContent = `A ` + total + ` m² listed apartment typically delivers ~` + net + ` m² of usable net living area (including balcony) and ~` + common + ` m² of walls and common building shares.`;
+      }
+    }
+
+    function selectStep(idx) {
+      const step = LEGAL_STEPS[idx] || LEGAL_STEPS[0];
+      for (let i = 0; i < LEGAL_STEPS.length; i++) {
+        const btn = document.getElementById(`step-btn-` + i);
+        if (btn) btn.classList.toggle(`active`, i === idx);
+      }
+      const setEl = function(id, txt) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = txt;
+      };
+      setEl(`step-tag`, step.tag);
+      setEl(`step-cost-tag`, step.cost);
+      setEl(`step-title`, step.title);
+      setEl(`step-desc`, step.desc);
+    }
+
+    /* ========================================================================
+       7. DUE DILIGENCE CHECKLIST (With State Persistence)
+       ======================================================================== */
+    function renderChecklist() {
+      const container = document.getElementById(`checklist-container`);
+      if (!container) return;
+
+      container.innerHTML = CHECKLIST_ITEMS.map(function(item) {
+        const isChecked = Boolean(checkedItems[item.id]);
+        return `<label class="check-item` + (isChecked ? ` checked` : ``) + `" for="` + item.id + `">` +
+          `<input type="checkbox" id="` + item.id + `"` + (isChecked ? ` checked` : ``) + ` onchange="toggleCheckItem('` + item.id + `', this.checked)">` +
+          `<span><span class="check-title">` + item.title + `</span>` +
+          `<span class="check-desc">` + item.desc + `</span></span>` +
+          `</label>`;
+      }).join(``);
+
+      updateChecklistProgress();
+    }
+
+    function toggleCheckItem(id, state) {
+      checkedItems[id] = Boolean(state);
+      const resetBtn = document.getElementById(`btn-reset-checklist`);
+      if (resetBtn) {
+        resetBtn.dataset.armed = `false`;
+        resetBtn.textContent = `Reset checklist`;
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    function updateChecklistProgress() {
+      const done = CHECKLIST_ITEMS.filter(function(it) { return Boolean(checkedItems[it.id]); }).length;
+      const total = CHECKLIST_ITEMS.length;
+      const pct = Math.round((done / total) * 100);
+
+      const countEl = document.getElementById(`checklist-count`);
+      const fillEl = document.getElementById(`checklist-progress`);
+      if (countEl) countEl.textContent = done + ` of ` + total + ` Verified`;
+      if (fillEl) fillEl.style.width = pct + `%`;
+    }
+
+    function resetChecklist(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Click again to reset`;
+        return;
+      }
+      checkedItems = {};
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `Reset checklist`;
+      }
+      renderChecklist();
+      persistState();
+    }
+
+    /* ========================================================================
+       8. INITIALIZATION
+       ======================================================================== */
+    document.addEventListener(`DOMContentLoaded`, async function() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            if (saved.activeRegionId) activeRegionId = saved.activeRegionId;
+            if (saved.activeChartUnit) activeChartUnit = saved.activeChartUnit;
+            if (saved.checkedItems && typeof saved.checkedItems === `object`) {
+              checkedItems = saved.checkedItems;
+            }
+          }
+        } catch (err) {
+          /* Ignore load errors */
+        }
+      }
+
+      updateRegionDetail();
+      renderRegionPills();
+      initMap();
+      setChartUnit(activeChartUnit);
+      recalculateCosts();
+      updateAreaVisualizer(60);
+      selectStep(0);
+      renderChecklist();
+
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
